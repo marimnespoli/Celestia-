@@ -248,7 +248,7 @@ function DashboardScreen({ userSign }) {
             marginBottom: SPACING.xxl,
             border: '1px solid rgba(255,255,255,0.09)',
           }}>
-            <p style={{ ...TYPE.body, lineHeight: 1.95, color: PALETTE.textSecondary, margin: 0 }}>
+            <p style={{ ...TYPE.body, lineHeight: 1.95, color: 'rgba(240,238,248,0.88)', margin: 0 }}>
               {data.loveSex}
             </p>
           </div>
