@@ -217,14 +217,15 @@ reachable by its own URL for html.to.design's URL importer, this pass added
 a small, non-breaking `?tab=` query param to `index.html`:
 
 ```
-https://SEU-DOMINIO.vercel.app/?tab=horoscope       (default — Dashboard/Horoscope)
-https://SEU-DOMINIO.vercel.app/?tab=compatibility   (Compatibility / Cosmic Synergy)
-https://SEU-DOMINIO.vercel.app/?tab=settings        (Profile / Birth Chart)
+https://celestia-henna.vercel.app/?tab=horoscope       (default — Dashboard/Horoscope)
+https://celestia-henna.vercel.app/?tab=compatibility   (Compatibility / Cosmic Synergy)
+https://celestia-henna.vercel.app/?tab=settings        (Profile / Birth Chart)
 ```
 
-Substitute `SEU-DOMINIO` for your real Vercel/Netlify domain. Import in
-that order (Horoscope → Compatibility → Settings) to match the bottom-nav
-tab order users see.
+Import in that order (Horoscope → Compatibility → Settings) to match the
+bottom-nav tab order users see. The `?tab=` param only takes effect once
+this branch's `index.html` change is deployed — until then the live site
+opens every URL on the Horoscope screen.
 
 ### What the URL importer won't capture
 
