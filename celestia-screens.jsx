@@ -77,10 +77,10 @@ function DashboardScreen({ userSign }) {
   ];
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div className="dashboard-screen" style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
       {/* ── Header ── */}
-      <div style={{
+      <div className="dashboard-screen__header" style={{
         padding: `${SPACING.sm}px ${SPACING.xl}px 0`,
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         flexShrink: 0,
@@ -103,6 +103,7 @@ function DashboardScreen({ userSign }) {
           Reference: uniform kerning, centred, pure form. */}
       <div
         ref={scrollRef}
+        className="sign-selector"
         role="tablist"
         aria-label="Select zodiac sign"
         style={{
@@ -152,6 +153,7 @@ function DashboardScreen({ userSign }) {
 
       {/* ── Period Tabs — pill style active state ── */}
       <div
+        className="period-tabs"
         role="tablist"
         aria-label="Select time period"
         style={{
@@ -186,10 +188,10 @@ function DashboardScreen({ userSign }) {
       </div>
 
       {/* ── Main Content (scrollable) ── */}
-      <div style={{ flex: 1, overflowY: 'auto', paddingBottom: 80 }}>
+      <div className="dashboard-screen__content" style={{ flex: 1, overflowY: 'auto', paddingBottom: 80 }}>
 
         {/* Illustration — transparent bg, illustration floats on the starfield */}
-        <div style={{
+        <div className="hero-illustration" style={{
           height: 180, position: 'relative', overflow: 'hidden',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0,
@@ -211,7 +213,7 @@ function DashboardScreen({ userSign }) {
         <div style={{ padding: `0 ${SPACING.xl}px` }}>
 
           {/* Sign name — 8px grid: 24px below to match section rhythm */}
-          <div style={{ marginBottom: SPACING.xxl }}>
+          <div className="sign-heading" style={{ marginBottom: SPACING.xxl }}>
             <h1 style={{
               margin: 0, fontSize: 28, fontWeight: 800, color: PALETTE.text,
               letterSpacing: 1.5, lineHeight: 1, textTransform: 'uppercase',
@@ -224,7 +226,7 @@ function DashboardScreen({ userSign }) {
           </div>
 
           {/* Energy rings — 24px below */}
-          <div style={{
+          <div className="energy-rings" style={{
             display: 'flex', justifyContent: 'space-around',
             padding: `${SPACING.md}px ${SPACING.xs}px`,
             background: 'rgba(255,255,255,0.055)',
@@ -238,7 +240,7 @@ function DashboardScreen({ userSign }) {
           </div>
 
           {/* Narrative */}
-          <div style={{
+          <div className="narrative-card" style={{
             background: 'rgba(255,255,255,0.04)',
             backdropFilter: 'blur(16px)',
             borderRadius: 20,
@@ -252,8 +254,8 @@ function DashboardScreen({ userSign }) {
           </div>
 
           {/* Lucky Number + Color */}
-          <div style={{ display: 'flex', gap: SPACING.md, marginBottom: SPACING.xxl }}>
-            <div style={{
+          <div className="lucky-stats" style={{ display: 'flex', gap: SPACING.md, marginBottom: SPACING.xxl }}>
+            <div className="lucky-stats__card" style={{
               flex: 1,
               background: 'rgba(255,255,255,0.04)',
               borderRadius: 20, padding: `${SPACING.lg}px ${SPACING.md}px`,
@@ -265,7 +267,7 @@ function DashboardScreen({ userSign }) {
               </div>
               <div style={{ fontSize: 30, fontWeight: 800, color: PALETTE.text, lineHeight: 1 }}>{luckyNum}</div>
             </div>
-            <div style={{
+            <div className="lucky-stats__card" style={{
               flex: 2,
               background: 'rgba(255,255,255,0.04)',
               borderRadius: 20, padding: `${SPACING.lg}px ${SPACING.md}px`,
@@ -280,7 +282,7 @@ function DashboardScreen({ userSign }) {
           </div>
 
           {/* Traits */}
-          <div style={{ display: 'flex', gap: SPACING.xs, flexWrap: 'wrap', marginBottom: SPACING.xxl }}>
+          <div className="trait-chip-list" style={{ display: 'flex', gap: SPACING.xs, flexWrap: 'wrap', marginBottom: SPACING.xxl }}>
             {sign.traits.map(t => (
               <span key={t} style={{
                 padding: `${SPACING.xs}px ${SPACING.md}px`,
@@ -667,10 +669,10 @@ function CompatibilityScreen({ userSign }) {
   };
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', overflowY: 'auto' }}>
+    <div className="compatibility-screen" style={{ height: '100%', display: 'flex', flexDirection: 'column', overflowY: 'auto' }}>
 
       {/* Header */}
-      <div style={{ padding: `${SPACING.lg}px ${SPACING.xxl}px 0`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 2 }}>
+      <div className="compatibility-screen__header" style={{ padding: `${SPACING.lg}px ${SPACING.xxl}px 0`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 2 }}>
         <div>
           {userSign && (
             <div style={{ fontSize: 10, color: PALETTE.muted, letterSpacing: 1.4, textTransform: 'uppercase', marginBottom: 3 }}>
@@ -685,7 +687,7 @@ function CompatibilityScreen({ userSign }) {
       </div>
 
       {/* ── Orbital canvas ── */}
-      <div style={{ position: 'relative', height: 248, flexShrink: 0, overflow: 'hidden', marginTop: 20 }}>
+      <div className="orbital-canvas" style={{ position: 'relative', height: 248, flexShrink: 0, overflow: 'hidden', marginTop: 20 }}>
         <svg viewBox="0 0 320 248" width="100%" height="248" style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
           <defs>
             <radialGradient id="nebula-core" cx="50%" cy="50%" r="50%">
@@ -773,7 +775,7 @@ function CompatibilityScreen({ userSign }) {
       {/* ── Empty state ── */}
       {!partner ? (
         /* Outer shell: flex column, vertically centred, bottom padding clears nav */
-        <div style={{
+        <div className="compatibility-empty-state" style={{
           flex: 1, display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center',
           paddingBottom: 88, textAlign: 'center',
@@ -832,7 +834,7 @@ function CompatibilityScreen({ userSign }) {
         </div>
 
       ) : (
-        <>
+        <div className="compatibility-result">
           {/* ── Change partner (compact ghost) ── */}
           <div style={{ padding: `${SPACING.xs}px 28px`, display: 'flex', justifyContent: 'center' }}>
             <button
@@ -855,7 +857,7 @@ function CompatibilityScreen({ userSign }) {
 
           {/* ── Hero: big compat number with glow ── */}
           {compat && (
-            <div style={{ textAlign: 'center', padding: `${SPACING.xl}px 0 ${SPACING.lg}px` }}>
+            <div className="compatibility-score-hero" style={{ textAlign: 'center', padding: `${SPACING.xl}px 0 ${SPACING.lg}px` }}>
               <div style={{
                 fontSize: 58, fontWeight: 800, letterSpacing: -2,
                 color: '#fff', lineHeight: 1,
@@ -876,7 +878,7 @@ function CompatibilityScreen({ userSign }) {
 
           {/* ── 3 category chips with inline score ── */}
           {compat && catScores && (
-            <div style={{ display: 'flex', gap: SPACING.sm, padding: `0 ${SPACING.xl}px`, marginBottom: SPACING.xl }}>
+            <div className="category-chip-list" style={{ display: 'flex', gap: SPACING.sm, padding: `0 ${SPACING.xl}px`, marginBottom: SPACING.xl }}>
               {['Love', 'Friendship', 'Work'].map(cat => {
                 const active = cat === category;
                 const chipColors = { Love: PALETTE.ringLove, Friendship: PALETTE.lavender, Work: PALETTE.ringCareer };
@@ -908,7 +910,7 @@ function CompatibilityScreen({ userSign }) {
           )}
 
           {/* ── Narrative inside glass card ── */}
-          <div style={{ padding: `0 ${SPACING.xl}px 96px` }}>
+          <div className="narrative-card" style={{ padding: `0 ${SPACING.xl}px 96px` }}>
             <GlassCard style={{ padding: SPACING.xl }}>
               {/* Header row: sign names + discreet share icon */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: SPACING.lg }}>
@@ -935,12 +937,13 @@ function CompatibilityScreen({ userSign }) {
               </p>
             </GlassCard>
           </div>
-        </>
+        </div>
       )}
 
       {/* ── Custom Share Bottom Sheet ── */}
       {showShare && (
         <div
+          className="modal-overlay"
           role="dialog"
           aria-modal="true"
           aria-label="Share your result"
@@ -953,6 +956,7 @@ function CompatibilityScreen({ userSign }) {
           }}
         >
           <div
+            className="bottom-sheet"
             onClick={e => e.stopPropagation()}
             style={{
               background: 'rgba(18,14,52,0.96)',
@@ -1063,6 +1067,7 @@ function CompatibilityScreen({ userSign }) {
       {/* ── Sign Picker Modal ── */}
       {showPicker && (
         <div
+          className="modal-overlay sign-picker-modal"
           role="dialog"
           aria-modal="true"
           aria-label="Choose your partner's zodiac sign"
@@ -1082,7 +1087,7 @@ function CompatibilityScreen({ userSign }) {
               style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: PALETTE.muted }}
             >✕</button>
           </div>
-          <div style={{
+          <div className="sign-grid" style={{
             display: 'grid', gridTemplateColumns: 'repeat(3,1fr)',
             gap: SPACING.sm + 2,
             padding: `${SPACING.xs}px ${SPACING.xxl}px ${SPACING.xl}px`,
@@ -1185,10 +1190,10 @@ function SettingsScreen({ userSign, birthDate, birthTime, onSave, onNavigate }) 
   };
 
   return (
-    <div style={{ height: '100%', overflowY: 'auto', paddingBottom: 80, position: 'relative' }}>
+    <div className="settings-screen" style={{ height: '100%', overflowY: 'auto', paddingBottom: 80, position: 'relative' }}>
 
       {/* ── Header ── */}
-      <div style={{ padding: `18px ${SPACING.xl}px 14px`, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+      <div className="settings-screen__header" style={{ padding: `18px ${SPACING.xl}px 14px`, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <div>
           <div style={{ ...TYPE.label, color: PALETTE.subtle }}>Your</div>
           <div style={{ ...TYPE.title, color: PALETTE.text }}>Birth Chart</div>
@@ -1220,6 +1225,7 @@ function SettingsScreen({ userSign, birthDate, birthTime, onSave, onNavigate }) 
 
         {/* ── Sign selector pill — replaces raw date/time inputs ── */}
         <button
+          className="sign-selector-pill"
           onClick={() => setShowEdit(true)}
           aria-label={sunSignName ? `Edit sign, currently ${sunSignName}` : 'Choose your sign'}
           style={{
@@ -1256,7 +1262,7 @@ function SettingsScreen({ userSign, birthDate, birthTime, onSave, onNavigate }) 
         </button>
 
         {/* ── Big Three — hero ── */}
-        <GlassCard style={{ padding: SPACING.lg }}>
+        <GlassCard className="big-three-card" style={{ padding: SPACING.lg }}>
           <div style={{ ...TYPE.label, color: PALETTE.subtle, marginBottom: SPACING.lg, textAlign: 'center', letterSpacing: 1.6 }}>
             Big Three
           </div>
@@ -1290,7 +1296,7 @@ function SettingsScreen({ userSign, birthDate, birthTime, onSave, onNavigate }) 
 
         {/* ── Traits — own section, generous spacing ── */}
         {sunSign && (
-          <div>
+          <div className="trait-chip-list">
             <div style={{ fontSize: 9, color: PALETTE.muted, textTransform: 'uppercase', letterSpacing: 1.4, marginBottom: SPACING.md }}>
               Your traits
             </div>
@@ -1337,6 +1343,7 @@ function SettingsScreen({ userSign, birthDate, birthTime, onSave, onNavigate }) 
       {/* ── Edit Modal ── */}
       {showEdit && (
         <div
+          className="modal-overlay sign-picker-modal"
           role="dialog"
           aria-modal="true"
           aria-label="Edit your profile"
@@ -1355,7 +1362,7 @@ function SettingsScreen({ userSign, birthDate, birthTime, onSave, onNavigate }) 
           </div>
 
           {/* Sign grid */}
-          <div style={{
+          <div className="sign-grid" style={{
             display: 'grid', gridTemplateColumns: 'repeat(3,1fr)',
             gap: SPACING.sm, padding: `${SPACING.xs}px ${SPACING.xxl}px`,
             overflowY: 'auto', flex: 1,

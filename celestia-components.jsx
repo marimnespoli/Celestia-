@@ -18,6 +18,7 @@ function StarField() {
 
   return (
     <div
+      className="star-field"
       role="presentation"
       aria-hidden="true"
       style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}
@@ -59,6 +60,7 @@ function CircularProgress({ value, label, color = '#9B85E0', size = 72, gradient
 
   return (
     <div
+      className="circular-progress"
       role="img"
       aria-label={`${label}: ${value}%`}
       style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}
@@ -204,6 +206,7 @@ function BottomNav({ activeTab, onTab }) {
 
   return (
     <nav
+      className="bottom-nav"
       aria-label="Main navigation"
       style={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: 72,
@@ -217,6 +220,7 @@ function BottomNav({ activeTab, onTab }) {
       {tabs.map(tab => (
         <button
           key={tab.id}
+          className={`bottom-nav__tab${activeTab === tab.id ? ' bottom-nav__tab--active' : ''}`}
           onClick={() => onTab(tab.id)}
           aria-label={tab.label}
           aria-current={activeTab === tab.id ? 'page' : undefined}
@@ -250,7 +254,7 @@ function BottomNav({ activeTab, onTab }) {
 // card-background / card-border tokens ensure visual consistency across all cards
 function GlassCard({ children, style = {}, onClick }) {
   return (
-    <div onClick={onClick} style={{
+    <div className="glass-card" onClick={onClick} style={{
       background: PALETTE.cardBackground,
       backdropFilter: 'blur(16px)',
       border: `1px solid ${PALETTE.cardBorder}`,
@@ -272,6 +276,7 @@ function PrimaryButton({ children, onClick, style = {}, disabled = false, ariaLa
 
   return (
     <button
+      className="primary-button"
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}

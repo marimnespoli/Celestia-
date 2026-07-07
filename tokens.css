@@ -1,0 +1,110 @@
+/*
+  Celestia — Design Tokens
+  ─────────────────────────────────────────────────────────
+  Exported CSS custom properties, reverse-engineered from the
+  values already used across index.html, celestia-data.jsx
+  (PALETTE / SPACING / TYPE) and celestia-components.jsx /
+  celestia-screens.jsx. Reference implementation lives in
+  celestia-data.jsx — treat these files as siblings; if you
+  change one, update the other.
+
+  Usage in a new project:
+    <link rel="stylesheet" href="tokens.css">
+    .btn { background: var(--color-lavender); border-radius: var(--radius-lg); }
+*/
+
+:root {
+  /* ── Color / Background ─────────────────────────────────── */
+  --color-bg:            #0D0D2B; /* app / card background (deepest layer) */
+  --color-bg-outer:      #07071A; /* html/body background, behind the device frame */
+  --color-bg-card:       #1A1A4E; /* elevated card surface */
+  --color-bg-card-alt:   #13133A; /* secondary card surface */
+  --color-bg-gradient-start: #1a1a4e; /* outer viewport radial gradient start */
+
+  /* ── Color / Brand accents ──────────────────────────────── */
+  --color-pink:          #F0A8C4; /* primary action — love / CTA highlight */
+  --color-lavender:      #9B85E0; /* secondary action — compatibility / focus rings */
+  --color-purple:        #6B4FA0; /* hover / pressed state */
+
+  /* ── Color / Text (WCAG AA verified on --color-bg) ──────── */
+  --color-text-primary:    #F0EEF8;            /* ~14:1 contrast */
+  --color-text-secondary:  rgba(240,238,248,0.75); /* ~9:1 */
+  --color-text-muted:      rgba(240,238,248,0.65); /* ~7:1 */
+  --color-text-subtle:     rgba(240,238,248,0.50); /* ~4.9:1 — minimum for body-adjacent text */
+
+  /* ── Color / Surfaces (glassmorphism) ───────────────────── */
+  --color-glass-surface:    rgba(255,255,255,0.07);
+  --color-glass-surface-2:  rgba(255,255,255,0.06); /* GlassCard component background */
+  --color-glass-surface-3:  rgba(255,255,255,0.04); /* narrative / stat cards */
+  --color-glass-border:     rgba(255,255,255,0.13);
+  --color-glass-border-2:   rgba(255,255,255,0.12); /* GlassCard component border */
+  --color-glass-border-3:   rgba(255,255,255,0.10);
+  --color-track-empty:      rgba(255,255,255,0.10); /* progress-ring unfilled track */
+  --color-bg-overlay:       rgba(10,10,35,0.65);    /* scrim behind text over the starfield */
+  --color-modal-overlay:    rgba(10,10,34,0.97);    /* full-screen modal backdrop */
+
+  /* ── Color / Energy rings (per metric, dashboard) ───────── */
+  --color-ring-love:      #F0A8C4;
+  --color-ring-emotions:  #9B85E0;
+  --color-ring-mentality: #7EC8E3;
+  --color-ring-career:    #A8D8A8;
+
+  /* ── Color / Compatibility score glow (threshold-based) ──── */
+  --color-glow-high:   #D4AF37; /* score >= 75 */
+  --color-glow-mid:    #9B85E0; /* score >= 55 */
+  --color-glow-low:    #C06080; /* score <  55 */
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-family-base: 'Outfit', sans-serif;
+
+  --font-size-label:    11px;
+  --font-size-caption:  12px;
+  --font-size-body:     13.5px;
+  --font-size-body-lg:  15px;
+  --font-size-subtitle: 16px;
+  --font-size-title:    22px;
+  --font-size-hero:     30px;
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-caption:  1.5;
+  --line-height-body:     1.75;
+  --line-height-body-lg:  1.7;
+
+  --letter-spacing-label: 1.5px;
+  --letter-spacing-title: -0.5px;
+  --letter-spacing-hero:  -0.6px;
+
+  /* ── Spacing scale (4pt grid) ────────────────────────────── */
+  --spacing-xs:  4px;
+  --spacing-sm:  8px;
+  --spacing-md:  12px;
+  --spacing-lg:  16px;
+  --spacing-xl:  20px;
+  --spacing-xxl: 24px;
+  --spacing-3xl: 32px;
+
+  /* ── Radius scale ────────────────────────────────────────── */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-2xl:  28px;
+  --radius-full: 999px; /* pills / dots */
+  --radius-device-frame: 44px; /* outer phone-frame mock, prototype only */
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-card:       0 20px 60px rgba(0,0,0,0.5);
+  --shadow-button:     0 4px 16px rgba(155,133,224,0.4);
+  --shadow-button-hover: 0 8px 28px rgba(155,133,224,0.65);
+  --shadow-device:     0 40px 120px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.12);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --duration-fast:   0.15s;
+  --duration-base:   0.2s;
+  --duration-slow:   0.35s;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
